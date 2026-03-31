@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FishyHumans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="wave-banner" aria-hidden="true"></div>
+    <div class="app">
+      <div class="theme-toggle-container">
+        <label class="theme-toggle" for="theme-toggle">
+          <input id="theme-toggle" class="theme-toggle-checkbox" type="checkbox" aria-label="Toggle dark mode" />
+          <span class="theme-slider"></span>
+        </label>
+        <span id="theme-toggle-label" class="theme-toggle-label">Light</span>
+      </div>
+      <header class="topbar">
+        <form id="task-form" class="task-form">
+          <input id="task-title-input" type="text" placeholder="type your task here" maxlength="80" />
+          <div class="priority-segment" role="radiogroup" aria-label="Task priority">
+            <button type="button" class="priority-segment-btn" data-priority="high" role="radio" aria-checked="false">
+              high
+            </button>
+            <button type="button" class="priority-segment-btn is-active" data-priority="medium" role="radio" aria-checked="true">
+              medium
+            </button>
+            <button type="button" class="priority-segment-btn" data-priority="low" role="radio" aria-checked="false">
+              low
+            </button>
+          </div>
+          <input type="hidden" id="task-priority-input" value="medium" />
+          <button type="submit">Add Fish</button>
+        </form>
+      </header>
+
+      <section id="ocean-stage" class="ocean-stage" aria-label="Ocean where tasks swim"></section>
+
+      <footer class="ocean-dock" aria-label="Ocean dock">
+        <ul id="ocean-list" class="ocean-pill-list"></ul>
+        <button id="ocean-add-btn" class="ocean-add-btn" type="button">+ add ocean</button>
+        <button id="ocean-reset-btn" class="ocean-reset-btn" type="button">reset ocean</button>
+      </footer>
+    </div>
+
+    <template id="fish-template">
+      <button class="fish" type="button">
+        <span class="fish-sprite" aria-hidden="true"></span>
+      </button>
+    </template>
+
+    <div id="task-modal" class="task-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+      <div class="task-card">
+        <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close">x</button>
+        <div id="modal-fish" class="modal-fish" aria-hidden="true"></div>
+        <h3 id="modal-task-title"></h3>
+        <p id="modal-task-priority" class="modal-priority"></p>
+        <div class="modal-actions">
+          <button id="modal-complete-btn" type="button">Finish task</button>
+          <button id="modal-cancel-btn" type="button" class="ghost">Return task to ocean</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ocean-name-modal" class="task-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ocean-name-title">
+      <div class="task-card ocean-name-card">
+        <button id="ocean-name-close-btn" class="modal-close" type="button" aria-label="Close">x</button>
+        <h3 id="ocean-name-title">Add ocean</h3>
+        <form id="ocean-name-form" class="ocean-name-form">
+          <input id="ocean-name-input" type="text" maxlength="40" placeholder="Ocean name" />
+          <div class="modal-actions">
+            <button id="ocean-name-save-btn" type="submit">Save</button>
+            <button id="ocean-name-cancel-btn" class="ghost" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <div id="ocean-delete-modal" class="task-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ocean-delete-title">
+      <div class="task-card ocean-name-card">
+        <button id="ocean-delete-close-btn" class="modal-close" type="button" aria-label="Close">x</button>
+        <h3 id="ocean-delete-title">Delete ocean</h3>
+        <p id="ocean-delete-message">Are you sure you want to delete this ocean? This action cannot be undone.</p>
+        <div class="modal-actions">
+          <button id="ocean-delete-confirm-btn" type="button">Delete</button>
+          <button id="ocean-delete-cancel-btn" class="ghost" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ocean-reset-modal" class="task-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ocean-reset-title">
+      <div class="task-card ocean-name-card">
+        <button id="ocean-reset-close-btn" class="modal-close" type="button" aria-label="Close">x</button>
+        <h3 id="ocean-reset-title">Reset ocean</h3>
+        <p id="ocean-reset-message">Are you sure you want to remove all tasks from this ocean? This cannot be undone.</p>
+        <div class="modal-actions">
+          <button id="ocean-reset-confirm-btn" type="button">Reset</button>
+          <button id="ocean-reset-cancel-btn" class="ghost" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="theme-alert" class="theme-alert hidden" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
